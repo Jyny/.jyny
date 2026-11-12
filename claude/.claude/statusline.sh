@@ -5,8 +5,6 @@
 #   (N = used, T = window time elapsed)
 # Requires bash 3.2+, jq 1.6+, git.
 
-readonly NAME_MAX=40   # max chars for session / worktree names
-
 # Print "<ref>" or "<ref>*!" when dirty; fails outside a git repo. Mirrors oh-my-zsh
 # git_prompt_info: branch, else exact tag, else short hash. fsmonitor=false: no repo hooks.
 git_info() {
@@ -21,14 +19,13 @@ git_info() {
 
 # stdin JSON + dir + git_info -> both status lines
 render() {
-  jq -r --arg dir "$1" --arg git "$2" --argjson max "$NAME_MAX" '
+  jq -r --arg dir "$1" --arg git "$2" '
     # SGR codes: dir, git, worktree and model follow oh-my-zsh "dstj"
     { dir: "1;34", branch: "32", dirty: "31", wt: "35", from: "2;35", model: "2;36",
       sep: "2", ok: "2;32", warn: "2;33", crit: "31", cold: "2" } as $C
 
     # strip control, format (bidi, zero-width) and line/paragraph separators
     | def clean: gsub("[\\p{Cc}\\p{Cf}\\p{Zl}\\p{Zp}]"; "");
-      def short: clean | if length > $max then .[:$max - 1] + "…" else . end;
       def c(code): "\u001b[\(code)m\(.)\u001b[0m";
       def tilde: (env.HOME // "") as $h
         | if $h != "" and (. == $h or startswith($h + "/")) then "~" + ltrimstr($h) else . end;
@@ -58,8 +55,8 @@ render() {
          (.git | select(. != "")
            | if endswith("*!") then (.[:-2] | clean | c($C.branch)) + ("*!" | c($C.dirty))
              else clean | c($C.branch) end),
-         ((.wt | values | "wt:" + short | c($C.wt)) + ((.from | values | "<-" + short | c($C.from)) // "")),
-         (.name | values | short)
+         ((.wt | values | "wt:" + clean | c($C.wt)) + ((.from | values | "<-" + clean | c($C.from)) // "")),
+         (.name | values | clean)
        ] | join(" | ")),
 
       ([ (.model | values | clean | c($C.model)),
