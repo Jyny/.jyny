@@ -7,6 +7,9 @@
 // custom settings, run the `open default settings` command
 // from the command palette or from `Zed` application menu.
 {
+  "project_panel": {
+    "dock": "left"
+  },
   "theme": "One Light",
   "soft_wrap": "editor_width",
   "disable_ai": true,
