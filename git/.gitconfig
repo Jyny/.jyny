@@ -8,7 +8,7 @@
 
 [include]
 	# override user.name and user.email
-    path = ~/.gituser
+	path = ~/.gituser
 
 [init]
 	defaultBranch = main
@@ -26,18 +26,19 @@
 	# show current author
 	author = !"[ -n \"$(git config user.name)\" ] && [ -n \"$(git config user.email)\" ] \
 		&& printf '%s <%s>\n' \"$(git config user.name)\" \"$(git config user.email)\" \
-		|| (echo 'git: author identity unknown' && exit 1)"
+		|| { echo 'git: author identity unknown' >&2; exit 1; }"
 
 	# show changes to a target branch
-	change = "!f() { git change-list $1 && git change-file $1; }; f"
-	change-list = "!f() { git log --pretty=format:'* %s' $1..; }; f"
-	change-file = "!f() { git diff --line-prefix='* ' --name-only $1..; }; f"
+	# log uses .. and diff uses ... on purpose: both mean "since the merge-base"
+	change = "!f() { git change-list \"$1\" && git change-file \"$1\"; }; f"
+	change-list = "!f() { git log --pretty=tformat:'* %s' \"$1\"..; }; f"
+	change-file = "!f() { git diff --line-prefix='* ' --name-only \"$1\"...; }; f"
 
 [gpg]
 	format = ssh
 
 [gpg "ssh"]
-	defaultKeyCommand = sh -c 'echo key::$(ssh-add -L)'
+	defaultKeyCommand = "sh -c 'k=$(ssh-add -L) && printf \"key::%s\\n\" \"$k\"'"
 
 [commit]
 	gpgSign = true
