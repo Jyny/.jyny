@@ -46,9 +46,6 @@
 [tag]
 	gpgSign = true
 
-[url "git@github.com:"]
-	insteadOf = https://github.com/
-
 [filter "lfs"]
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
