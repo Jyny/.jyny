@@ -123,12 +123,19 @@ export EDITOR='vim'
 
 # User commands
 function jtmux() {
-	tmux new-session -d -c ~/Downloads
-	tmux new-window -d -c ~/Workspace
-	tmux new-window -d -c ~/Workspace
-	tmux new-window -d -c ~/Workspace
-	tmux new-window -d -c /tmp
-	tmux attach
+	local session=jtmux
+	if ! tmux has-session -t "=$session" 2>/dev/null; then
+		tmux new-session -d -s "$session" -c ~/Downloads
+		tmux new-window -d -t "=$session:" -c ~/Workspace
+		tmux new-window -d -t "=$session:" -c ~/Workspace
+		tmux new-window -d -t "=$session:" -c ~/Workspace
+		tmux new-window -d -t "=$session:" -c /tmp
+	fi
+	if [[ -n $TMUX ]]; then
+		tmux switch-client -t "=$session"
+	else
+		tmux attach -t "=$session"
+	fi
 }
 
 # manage ssh-agent and gpg-agent
