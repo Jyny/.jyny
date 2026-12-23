@@ -3,13 +3,14 @@ bradlc.vscode-tailwindcss
 bufbuild.vscode-buf
 charliermarsh.ruff
 dbaeumer.vscode-eslint
+docker.docker
+github.vscode-codeql
 github.vscode-github-actions
 gitlab.gitlab-workflow
 golang.go
 hashicorp.hcl
 hashicorp.terraform
 mesonbuild.mesonbuild
-ms-azuretools.vscode-containers
 ms-kubernetes-tools.vscode-kubernetes-tools
 ms-python.debugpy
 ms-python.python
