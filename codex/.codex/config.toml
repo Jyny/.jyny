@@ -1,0 +1,6 @@
+model = "gpt-6.3-astra"
+model_reasoning_effort = "low"
+
+[tui]
+screen_reader_detection_done = true
+

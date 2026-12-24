@@ -1,36 +1,53 @@
 # Installation
 
-## stow (recommended)
+## stow
 
 	brew install stow
 	cd ~/.jyny
-	stow --ignore=gituser --ignore=vimrc_with_vundle git vim tmux zsh htop zed claude
+	stow --no-folding --ignore=gituser --ignore=vimrc_with_vundle git vim tmux zsh htop zed claude gemini codex
 
-## git settings
+`--no-folding` links individual files only, so tool state (e.g. `~/.codex/auth.json`) never lands in this repo.
 
-	ln -s ~/.jyny/git/.gitconfig ~/.gitconfig
-	ln -s ~/.jyny/git/.gitignore_global ~/.gitignore_global
+If stow reports a conflict (e.g. `~/.codex/config.toml` or `~/.gemini/...` already exists as a regular file), back up or remove those files first; stow aborts the whole run on any conflict.
 
-## git user settings
+Each package can also be installed on its own, as below. Add `-n -v` to preview without changing anything, or use `-D` to unlink a package.
 
+## git
+
+	stow --no-folding --ignore=gituser git
 	cp ~/.jyny/git/gituser ~/.gituser
 
-## vim settings
+## vim
 
-	ln -s ~/.jyny/vim/.vimrc ~/.vimrc
+	stow --no-folding --ignore=vimrc_with_vundle vim
 
-## tmux settings
+## tmux
 
-	ln -s ~/.jyny/tmux/.tmux.conf ~/.tmux.conf
+	stow --no-folding tmux
 
-## zsh settings
+## zsh
 
-	ln -s ~/.jyny/zsh/.oh-my-zsh/themes/dstj.zsh-theme ~/.oh-my-zsh/themes/dstj.zsh-theme
-	ln -s ~/.jyny/zsh/.zshrc ~/.zshrc
+	stow --no-folding zsh
 
-## htop settings
+## htop
 
-	ln -s ~/.jyny/htop/.config/htop/htoprc ~/.config/htop/htoprc
+	stow --no-folding htop
+
+## zed
+
+	stow --no-folding zed
+
+## claude
+
+	stow --no-folding claude
+
+## gemini
+
+	stow --no-folding gemini
+
+## codex
+
+	stow --no-folding codex
 
 ## vscode
 
@@ -45,12 +62,3 @@
 
 	cat ~/.jyny/vscode/extensions.list | xargs -L 1 code --install-extension
 	cat ~/.jyny/vscode/extensions.list | % { "code --install-extension $_" }
-
-## zed
-
-	ln -s ~/.jyny/zed/.config/zed/settings.json ~/.config/zed/settings.json
-
-## claude
-
-	ln -s ~/.jyny/claude/.claude/CLAUDE.md ~/.claude/CLAUDE.md
-	ln -s ~/.jyny/claude/.claude/settings.json ~/.claude/settings.json
